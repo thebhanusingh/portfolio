@@ -1093,3 +1093,4 @@ section { padding-block: var(--space-8); }
 .cockpit-trigger[hidden] { display: none; }
 .hero__intro .btn { white-space: nowrap; }
 @media (max-width: 420px) { .hero__intro .btn { padding-inline: var(--space-3); } }
+@media (max-width: 420px) { .hero__intro > div { flex-wrap: wrap; } }
