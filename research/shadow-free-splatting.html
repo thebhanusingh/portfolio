@@ -27,12 +27,13 @@
 
 <main id="main">
   <div class="wrap page-header">
-    <span class="eyebrow">01 / Research paper · Preprint, October 2026</span>
+    <span class="eyebrow">01 / Research paper · Preprint, version 1, December 2026</span>
     <h1>Shadow-Free Gaussian Splatting</h1>
     <p>Sun estimation from cast-shadow geometry and surface-aware inpainting of 3D Gaussian splats. My first research paper, and part of the work behind my MFA thesis, <a class="text-link" href="relightable-3dgs.html">From Capture to Cut</a>.</p>
     <div class="tool-list">
       <span class="tag">3D Gaussian Splatting</span><span class="tag">Shadow removal</span><span class="tag">Sun estimation</span><span class="tag">Shadow mapping</span><span class="tag">Structure tensor</span><span class="tag">Exemplar inpainting</span>
     </div>
+    <p style="margin-top: var(--space-4);"><a class="btn btn--gold" href="../assets/research/shadow-free-gaussian-splatting.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a></p>
   </div>
 
   <div class="wrap">
@@ -47,7 +48,7 @@
     </div>
 
     <h2 style="margin-top: var(--space-7);">Why shadows get baked in</h2>
-    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">Training only tries to match the input photos. Under one sun, a point inside a cast shadow is always seen dark, so its Gaussians are fitted dark; there is never an observation of that point in sunlight. The usual answer is inverse rendering, splitting each Gaussian into albedo, normal and lighting. I tried two such methods early on (GS-IR and GaussianShader), and with a single hard sun and one capture the cast shadows stayed in the recovered albedo. This paper makes the missing observation explicit instead: borrow it from a sunlit part of the same surface, in the spirit of exemplar-based image inpainting, but in 3D and guided by geometry.</p>
+    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">Training only tries to match the input photos. Under one sun, a point inside a cast shadow is always seen dark, so its Gaussians are fitted dark; there is never an observation of that point in sunlight. The usual answer is inverse rendering, splitting each Gaussian into albedo, normal and lighting. I tried two such methods early on (GS-IR and GaussianShader), and with a single hard sun and one capture the cast shadows stayed in the recovered base colour. This paper makes the missing observation explicit instead: borrow it from a sunlit part of the same surface, in the spirit of exemplar-based image inpainting, but in 3D and guided by geometry.</p>
 
     <h2 style="margin-top: var(--space-7);">The method</h2>
     <figure class="media-item" style="margin-top: var(--space-4);">
@@ -134,18 +135,19 @@
 
     <h2 style="margin-top: var(--space-7);">Limitations and next steps</h2>
     <div class="decision-list">
-      <div><span class="eyebrow">Materials</span><p>Brightness-based labels and fills assume one material. A painted object needs paint and shade separated, for example by comparing each spot with itself across views and sun angles.</p></div>
+      <div><span class="eyebrow">Materials</span><p>Brightness-based labels and fills assume one material. A painted object needs paint and shade separated. One capture under one sun never shows a shaded spot in sunlight, so that has to come from the shading cue with known geometry, or from a learned prior.</p></div>
       <div><span class="eyebrow">Scale</span><p>Settings that are physical sizes must follow the object's size: a grid that suits a chair is coarse for a 17 cm figurine.</p></div>
       <div><span class="eyebrow">Ground</span><p>The geometry clone stamp works on flat ground with repeating texture; curved, sloped or strongly patterned ground needs the shift generalised along the surface. Seam-aware blending is a natural refinement.</p></div>
-      <div><span class="eyebrow">Ground truth</span><p>Ground truth exists only for the sun elevation. Shadow-free reference captures, under overcast sky or with the object removed, would allow direct error measurement of the fills.</p></div>
-      <div><span class="eyebrow">Ongoing</span><p>These are the first two scenes of an ongoing study. A second figurine on concrete is already captured; results and a comparison across all scenes will come in later versions.</p></div>
+      <div><span class="eyebrow">Ground truth</span><p>Ground truth exists only for the sun elevation. The fills are compared with their sunlit surroundings, not with a shadow-free reference, so their true error is not known.</p></div>
+      <div><span class="eyebrow">Ongoing</span><p>These are the first two scenes of an ongoing study. A second figurine has since been processed: the same clone stamp removed its ground shadow, but the repaint of the figurine itself still gives wrong colours in shaded paint. It will be reported in the next version.</p></div>
     </div>
 
     <h2 style="margin-top: var(--space-7);">Why it matters</h2>
     <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">A captured location is only useful on a virtual production stage, or in an architectural visualization, if it can be lit for the shot rather than for the moment it was filmed. Baked-in sun is the main thing standing in the way. This paper is a first step toward the zero-shadow pass in my thesis: removing those shadows from a finished splat without retraining, and showing exactly where that works and where it doesn't.</p>
 
     <h2 style="margin-top: var(--space-7);">Cite</h2>
-    <p class="video-note" style="margin-top: var(--space-3);">Bhanu Singh. Shadow-Free Gaussian Splatting: Sun Estimation from Cast-Shadow Geometry and Surface-Aware Inpainting of 3D Gaussian Splats. Preprint, 2026.</p>
+    <p class="video-note" style="margin-top: var(--space-3);">Bhanu Singh. Shadow-Free Gaussian Splatting: Sun Estimation from Cast-Shadow Geometry and Surface-Aware Inpainting of 3D Gaussian Splats. Preprint, version 1, December 2026.</p>
+    <p class="video-note" style="margin-top: var(--space-2);">AI tools: Claude was used to adapt and fine-tune existing open-source code, write and run evaluation scripts, and help draft and edit the paper. The research direction, method ideas and design decisions are my own.</p>
 
     <div class="prev-next" style="margin-top: var(--space-7);">
       <a href="relightable-3dgs.html">&larr; From Capture to Cut</a>
