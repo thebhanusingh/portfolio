@@ -19,8 +19,6 @@ css/street.css                 Home hero street-scene styles (currently unused
                                 on the live page — kept for a future revisit)
 js/main.js                      Nav toggle, footer year
 js/analytics.js                  Visitor analytics (Umami), see below
-js/splat-viewer.js               3D Gaussian splat viewer (loads js/vendor/playcanvas on click)
-assets/splats/                   Compressed splats (.sog) and their preview images
 js/street-scene.js               Interactive street-scene behavior (unused,
                                   same reason as above)
 assets/                            Images, video, résumé, research docs
