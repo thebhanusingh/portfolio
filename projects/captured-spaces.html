@@ -92,19 +92,19 @@
     </ol>
 
     <h2 style="margin-top: var(--space-7);">Test criteria</h2>
-    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">The bigger risk in this pipeline turned out to be silent failure, not crashes: standard tools can print a warning and keep going. These checks run on every scene, and each one exists because it caught a real problem.</p>
+    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">The bigger risk in this pipeline turned out to be silent failure, not crashes: standard tools can print a warning and keep going. Most of these checks exist because something went wrong once and nothing stopped to say so.</p>
     <div class="decision-list criteria-list">
       <div><span class="eyebrow">Pose coverage</span><p><strong>Pass:</strong> at least 80% of frames posed in one model, or the pipeline stops before training.<br><span class="criteria-list__caught">Caught: the office solved only 72% with COLMAP. Switching to hloc reached 98%.</span></p></div>
       <div><span class="eyebrow">Frame count</span><p><strong>Pass:</strong> the frames with camera poses match the frames extracted.<br><span class="criteria-list__caught">Caught: a run that was about to train on 2 of 659 frames after COLMAP split the scene.</span></p></div>
       <div><span class="eyebrow">Alignment</span><p><strong>Pass:</strong> splat points sit on the camera-tracking points.<br><span class="criteria-list__caught">Measured: median distance of 0.058 units in a scene about 5–7 units across.</span></p></div>
-      <div><span class="eyebrow">Held-out accuracy</span><p><strong>Pass:</strong> render frames the model never trained on, apply the same lens correction and a small alignment step, then compare with PSNR and zoomed crops. Never PSNR alone.<br><span class="criteria-list__caught">Measured: 21.2 and 22.5 dB medians on two outdoor scenes. The sharper workstation splat scored lower until the alignment step, because PSNR rewards blur.</span></p></div>
+      <div><span class="eyebrow">Held-out accuracy</span><p><strong>Pass:</strong> render frames the model never trained on, apply the same lens correction and a small alignment step, then compare with PSNR and zoomed crops. Never PSNR alone.<br><span class="criteria-list__caught">Measured: 21.2 and 22.5 dB medians on two outdoor scenes. The sharper workstation splat scored lower than the softer laptop one, because PSNR punishes sharp detail that sits a pixel or two off.</span></p></div>
       <div><span class="eyebrow">Resources</span><p><strong>Pass:</strong> GPU and system memory trends stay below set limits (an alert at 7.2 of 8 GB GPU), with crash and slowdown alerts while training runs.<br><span class="criteria-list__caught">Caught: the large model heading for the 8 GB ceiling, and a run that would have exhausted system memory.</span></p></div>
-      <div><span class="eyebrow">Reproducibility</span><p><strong>Pass:</strong> the setup rebuilds on a second machine from the notes alone.<br><span class="criteria-list__caught">Caught: a COLMAP update had renamed an option nerfstudio still used. Versions are now pinned.</span></p></div>
+      <div><span class="eyebrow">Reproducibility</span><p><strong>Pass:</strong> the setup rebuilds on a second machine from the notes alone.<br><span class="criteria-list__caught">Caught: a COLMAP update had renamed an option nerfstudio still used. Pinning versions is the lesson.</span></p></div>
       <div><span class="eyebrow">Web delivery</span><p><strong>Pass:</strong> under 30 MB, reads back as a valid SOG with the expected splat count, and renders upright.<br><span class="criteria-list__caught">Result: 19 MB office (1.24M splats), 27 MB backyard (2.3M splats).</span></p></div>
     </div>
 
     <h2 style="margin-top: var(--space-7);">Built on open source</h2>
-    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">I built this pipeline by connecting open-source tools, with Claude Code as my coding agent, and wrote the glue myself: the sharp-frame selector, the pose-repair step, the end-to-end run script, and the checks above. The method is 3D Gaussian Splatting (<a class="text-link" href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" target="_blank" rel="noopener">Kerbl et al., 2023</a>); training uses nerfstudio's own Apache-licensed implementation, not the original research code.</p>
+    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">I built this pipeline by connecting open-source tools, directing Claude Code as my coding agent. What we added is the glue: the sharp-frame selector, the pose-repair step, the end-to-end run script, and the checks above. The method is 3D Gaussian Splatting (<a class="text-link" href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" target="_blank" rel="noopener">Kerbl et al., 2023</a>); training uses nerfstudio's own Apache-licensed implementation, not the original research code.</p>
     <div class="oss-grid">
         <a class="oss-card" href="https://ffmpeg.org" target="_blank" rel="noopener">
           <span class="oss-card__name">FFmpeg</span>
@@ -174,9 +174,19 @@
 
     <div class="prev-next" style="margin-top: var(--space-7);">
       <a href="playable-ue5-environment.html">&larr; Playable UE5 Environment</a>
-      <a href="../projects.html">All work &rarr;</a>
+      <a href="projection-mapping.html">Projection Mapping &rarr;</a>
     </div>
   </div>
+
+  <section class="wrap closing">
+    <h2>Making something like this?</h2>
+    <p>Tell me what it is and where it's stuck.</p>
+    <div class="closing__actions">
+      <a class="btn btn--gold" href="mailto:bsingh21@student.scad.edu">Email me</a>
+      <a class="btn btn--ghost" href="../assets/resume/bhanu-singh-resume.pdf" target="_blank" rel="noopener">See my résumé</a>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">

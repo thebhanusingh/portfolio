@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projection Mapping — Bhanu Singh</title>
+<meta name="description" content="A 2010 Xbox Kinect and a home projector, calibrated so the projector knows the 3D shape of a room and paints animation onto walls, objects and people in real time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='17' r='6.5' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="--page-hue:300;">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <a class="site-nav__mark" href="../index.html">Bhanu Singh<span class="dot">.</span></a>
+  <button class="site-nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <nav class="site-nav__links" data-open="false">
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../projects.html" aria-current="page">Work</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap page-header">
+    <span class="eyebrow">10 / Interactive</span>
+    <h1>A projector that knows the shape of the room</h1>
+    <p>Room-scale projection mapping with a 2010 Xbox Kinect, a home projector and a laptop. A normal projector throws a flat rectangle. This one knows where every pixel lands, so each wall, the ceiling, a lamp or a person can carry its own animation, in correct perspective and at real size. Built, calibrated and running in one day.</p>
+    <div class="tool-list">
+      <span class="tag">Kinect</span><span class="tag">Projection mapping</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Real time</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <figure class="video-frame" style=" margin-top: 0;">
+      <video autoplay muted loop playsinline controls poster="../assets/video/kinect/kinect-body-projection-poster.jpg" aria-label="Video of a person with a moving rainbow projected only onto their body as they move">
+        <source src="../assets/video/kinect/kinect-body-projection.mp4" type="video/mp4">
+        Your browser doesn't support embedded video — <a href="../assets/video/kinect/kinect-body-projection.mp4">download the clip</a> instead.
+      </video>
+      <figcaption>Filmed live. The Kinect finds the person and the projector colours only their body and what they are holding, tracking them as they move.</figcaption>
+    </figure>
+
+    <div class="stat-row">
+      <div><span class="eyebrow">Accuracy</span>About 0.4 cm average miss on a wall 2.4 m away</div>
+      <div><span class="eyebrow">Fit</span>2.62 px error over 103,824 points on a 1280 × 720 projector</div>
+      <div><span class="eyebrow">Speed</span>35 to 42 frames per second, live</div>
+      <div><span class="eyebrow">Setup</span>About 30 seconds of calibration stripes</div>
+    </div>
+
+    <h2 style="margin-top: var(--space-7);">How the projector learns the room</h2>
+    <ol class="process-list">
+      <li><span class="eyebrow">1 · Measure</span><p>The projector flashes black and white stripe patterns (Gray code) while the Kinect's camera watches. Decoding them reveals which projector pixel lands on each spot.</p></li>
+      <li><span class="eyebrow">2 · Model</span><p>Those matches meet the Kinect's depth, and the projector is solved as a camera running in reverse: its focal length and its exact position beside the Kinect.</p></li>
+      <li><span class="eyebrow">3 · Understand</span><p>RANSAC finds the flat surfaces in the depth data and labels them wall, ceiling, floor or sloped, using the Kinect's tilt sensor to know which way is up.</p></li>
+      <li><span class="eyebrow">4 · Draw</span><p>Every projector pixel is traced to its true point on a surface, so patterns are laid out in metres on the wall, not pixels on a screen.</p></li>
+      <li><span class="eyebrow">5 · Check</span><p>The system projects dots at known 3D points, photographs where they land, and measures the miss. No guessing.</p></li>
+    </ol>
+    <figure class="media-item" style="margin-top: var(--space-4);">
+      <img src="../assets/img/kinect/calibration-steps.jpg" alt="Three panels of a room: projector dark, projector white, and the decoded projector map shown as a rainbow by column" loading="lazy">
+      <figcaption>Real calibration capture. Projector dark, projector white, and the decoded map, coloured by projector column.</figcaption>
+    </figure>
+    <div class="media-gallery" style="margin-top: var(--space-4);">
+      <figure class="media-item">
+        <img src="../assets/img/kinect/surface-detection.jpg" alt="A room with walls tinted blue and ceiling tinted purple by automatic surface detection" loading="lazy">
+        <figcaption>Real recorded data, rendered later. Walls in blue, ceiling in purple. The lamp stays separate because it stands in front of the wall.</figcaption>
+      </figure>
+      <figure class="media-item">
+        <img src="../assets/img/kinect/alignment-check.jpg" alt="Twelve green circles with red crosses inside them on a dark wall" loading="lazy">
+        <figcaption>Real measurement. Green circles are where each dot should land; red crosses are where it did. 12 of 12 found.</figcaption>
+      </figure>
+    </div>
+
+    <h2 style="margin-top: var(--space-7);">What it can do</h2>
+    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">Eight effects (rainbow flow, rainbow dots, digital rain, plasma, ripples, twinkling stars, fire and solid colour), each on its own surface, plus framed photos hung on real walls. Speed, size, brightness and colour are all adjustable while it runs.</p>
+    <figure class="video-frame" style="">
+      <video controls muted loop playsinline preload="none" poster="../assets/video/kinect/mapping-multi-surface-sim-poster.jpg" aria-label="Simulated preview of different animations on each surface of a room">
+        <source src="../assets/video/kinect/mapping-multi-surface-sim.mp4" type="video/mp4">
+        Your browser doesn't support embedded video — <a href="../assets/video/kinect/mapping-multi-surface-sim.mp4">download the clip</a> instead.
+      </video>
+      <figcaption><strong>Simulated preview.</strong> The real effects output, composited onto a photo of the room: digital rain on one wall, rainbow dots on another, ripples on the ceiling, fire on the door and a rainbow on the lamp shade.</figcaption>
+    </figure>
+    <div class="media-gallery" style="margin-top: var(--space-4);">
+      <figure class="media-item">
+        <img src="../assets/img/kinect/projector-output-multi.jpg" alt="The raw projector image: dots, fire, ripples and digital rain warped to fit the room's surfaces" loading="lazy">
+        <figcaption>Exactly what the projector sends for that scene, warped so it looks right once it hits the walls.</figcaption>
+      </figure>
+      <figure class="media-item">
+        <img src="../assets/img/kinect/mapping-photos-sim.jpg" alt="Framed illustrations and a rainbow panel appearing to hang on the walls of a dark room" loading="lazy">
+        <figcaption><strong>Simulated preview.</strong> Framed pictures hung on real walls, in correct perspective.</figcaption>
+      </figure>
+    </div>
+    <figure class="video-frame" style="max-width: 380px; ">
+      <video controls muted loop playsinline preload="none" poster="../assets/video/kinect/kinect-ceiling-test-poster.jpg" aria-label="Video of colour projected onto a ceiling around a light fixture">
+        <source src="../assets/video/kinect/kinect-ceiling-test.mp4" type="video/mp4">
+        Your browser doesn't support embedded video — <a href="../assets/video/kinect/kinect-ceiling-test.mp4">download the clip</a> instead.
+      </video>
+      <figcaption>Filmed live. An early test: colour flowing across the ceiling around the light fitting, with the control app open on the laptop.</figcaption>
+    </figure>
+
+    <h2 style="margin-top: var(--space-7);">Five apps from one calibration</h2>
+    <div class="decision-list criteria-list">
+      <div><span class="eyebrow">Projection effects</span><p>One animation per wall, ceiling, object or hand-drawn shape, plus framed photos. The main app, used live.</p></div>
+      <div><span class="eyebrow">Silhouette and spotlight</span><p>Seven body effects, and a coloured spotlight that lights only the person and follows them. Used live; the spotlight was confirmed to stay on the person.</p></div>
+      <div><span class="eyebrow">Boxing trainer</span><p>A virtual heavy bag beside the player. Punches score by speed, with sound, combos and 60-second rounds. Played live, then tuned.</p></div>
+      <div><span class="eyebrow">Touch painting</span><p>Paint appears where a finger touches a real surface. A prototype: it had false touches, and the fix wasn't confirmed.</p></div>
+      <div><span class="eyebrow">Automatic outlines</span><p>Trace an object's edges from a photo and project them back onto it. An experiment, dropped in favour of drawing by hand.</p></div>
+    </div>
+    <div class="media-gallery" style="margin-top: var(--space-4);">
+      <figure class="media-item">
+        <img src="../assets/img/kinect/silhouette-app.jpg" alt="Silhouette app: a person picked out in yellow against a grey room, with buttons for neon outline, trails, sparks, fire, rainbow body and solid glow" loading="lazy">
+        <figcaption>Real screenshot. The silhouette app picks the person out of the room and hands them an effect.</figcaption>
+      </figure>
+      <figure class="media-item">
+        <img src="../assets/img/kinect/silhouette-neon-output.jpg" alt="A neon outline of a person reaching out, colours running along the edge, on black" loading="lazy">
+        <figcaption>Real screenshot. What the projector was showing at that moment.</figcaption>
+      </figure>
+    </div>
+
+    <h2 style="margin-top: var(--space-7);">Four problems worth telling</h2>
+    <div class="decision-list criteria-list">
+      <div><span class="eyebrow">Good numbers, wrong result</span><p>An early calibration reported 2.1 px of error but looked misaligned on the wall. The Kinect SDK's depth-to-colour mapping stops changing past about 2.2 m, so the maths was consistent with bad data. Replacing it with a fitted camera model fixed the cause, not the symptom.</p></div>
+      <div><span class="eyebrow">Stripes too fine to see</span><p>The first decoder kept almost nothing, because a 640 × 480 camera can't resolve the thinnest stripes. Reading coarse to fine, and stopping at the first unclear stripe, raised usable pixels from 1,288 to 54,906.</p></div>
+      <div><span class="eyebrow">The drift that wasn't a bug</span><p>When projections slid off target, the dot check showed the Kinect had been nudged since calibration. Measuring settled what guessing couldn't.</p></div>
+      <div><span class="eyebrow">Knowing when to go manual</span><p>Automatic outlines failed on white objects against pale walls. Letting the user place corners, with the outline projected live, was the better design.</p></div>
+    </div>
+
+    <h2 style="margin-top: var(--space-7);">Under the hood</h2>
+    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">A 2010 Xbox 360 Kinect, a 1280 × 720 HDMI projector and a Windows laptop with an RTX 4070. The live apps are C# on the Kinect SDK; the calibration maths is Python with NumPy and OpenCV. In all, 21 scripts and about 4,850 lines. I directed the build and tested every step on the real hardware; Claude Code wrote the code.</p>
+    <p class="video-note" style="margin-top: var(--space-4);">The alignment figure is for one flat wall. Accuracy on objects standing in front of the wall wasn't measured.</p>
+
+    <div class="prev-next" style="margin-top: var(--space-7);">
+      <a href="captured-spaces.html">&larr; Captured Spaces</a>
+      <a href="kinect-window.html">A Wall That Becomes a Window &rarr;</a>
+    </div>
+  </div>
+
+  <section class="wrap closing">
+    <h2>Making something like this?</h2>
+    <p>Tell me what it is and where it's stuck.</p>
+    <div class="closing__actions">
+      <a class="btn btn--gold" href="mailto:bsingh21@student.scad.edu">Email me</a>
+      <a class="btn btn--ghost" href="../assets/resume/bhanu-singh-resume.pdf" target="_blank" rel="noopener">See my résumé</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__row">
+    <div class="site-footer__links">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Work</a>
+      <a href="../about.html">About</a>
+      <a href="../research.html">Research</a>
+      <a href="../contact.html">Contact</a>
+      <a href="mailto:bsingh21@student.scad.edu">Email</a>
+    </div>
+    <small>&copy; <span data-year>2026</span> Bhanu Singh</small>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/analytics.js" defer></script>
+<script src="../js/starfield.js"></script>
+<script src="../js/ambient-color.js"></script>
+</body>
+</html>

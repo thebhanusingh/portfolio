@@ -29,10 +29,9 @@
 
   <section class="hero">
     <div class="hero__intro">
-      <span class="eyebrow">Game Design · Interactive Design · Design Research · Filmmaking · Virtual Production · AI Workflows</span>
-      <h1>Bhanu Singh</h1>
-      <p>I build worlds two ways — behind a game engine and behind a camera. MFA candidate in Interactive Media and Game Development at SCAD, Unreal Engine artist, and virtual production generalist who has <span class="hl">cut cinematic shots for a Disney+ Hotstar series</span> and rendered my own ancestral home just to see it stand again.</p>
-      <p>Most of what I do starts as a loose idea — a shot, a mechanic, a "what if this existed." Getting it on screen is really just problem-solving: the rig that has to move a certain way, the lighting setup that has to sell a mood, the pipeline that turns a sketch into something playable. That's the part I actually like.</p>
+      <span class="eyebrow">Bhanu Singh · Unreal Engine artist · Capture and real-time 3D</span>
+      <h1>I take the sun out of 3D scans, and put light where I want it.</h1>
+      <p>On an LED stage, on a splat of a real place, or on a person walking through a projector beam. I'm an MFA candidate at SCAD working where captured reality, game engines and real light meet.</p>
       <div style="display:flex; align-items:center; gap: var(--space-3); margin-top: var(--space-4);">
         <a class="btn btn--gold" href="research/shadow-free-splatting.html">Read my research</a>
         <a class="btn btn--ghost" href="projects.html">See the work</a>
@@ -44,6 +43,12 @@
         </button>
       </div>
     </div>
+    <ul class="proof-strip wrap" aria-label="Highlights">
+      <li><a href="projects/shoorveer.html"><strong>Disney+ Hotstar</strong><span>Unreal Engine work on Shoorveer, winner of Best VFX at the Indian Telly Streaming Awards 2024</span></a></li>
+      <li><a href="research/shadow-free-splatting.html"><strong>0.43°</strong><span>How close my research gets to the real sun, using only a chair's shadow</span></a></li>
+      <li><a href="projects/projection-mapping.html"><strong>0.4 cm</strong><span>Average miss when my projector aims at a wall 2.4 m away</span></a></li>
+      <li><a href="about.html"><strong>SCAD Honors</strong><span>MFA, Interactive Media and Game Development</span></a></li>
+    </ul>
   </section>
 
   <section class="wrap featured-research" aria-labelledby="featured-research-title">
@@ -57,7 +62,7 @@
         <img class="compare__img compare__after" src="assets/research/img/shadow-free/hero-chair-after.jpg" alt="The same splat after shadow removal: the backrest and inner sides repainted to sunlit blue" width="799" height="416" loading="eager">
         <div class="compare__line" aria-hidden="true"><span class="compare__knob"></span></div>
         <span class="compare__label compare__label--before" aria-hidden="true">Original splat</span>
-        <span class="compare__label compare__label--after" aria-hidden="true">Shadow-free</span>
+        <span class="compare__label compare__label--after" aria-hidden="true">Chair shadows lifted</span>
         <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the original splat with the shadow-free result">
       </div>
       <div class="featured-research__body">
@@ -67,9 +72,9 @@
         </div>
         <div class="featured-research__facts">
         <div class="stat-row">
-          <div><span class="eyebrow">Sun direction</span>Within 0.43° of the true elevation</div>
-          <div><span class="eyebrow">Ground shadow</span>5–7% → 97% of the sunlit brightness</div>
-          <div><span class="eyebrow">Fine detail</span>87–101% of the surrounding concrete</div>
+          <div><span class="eyebrow">Sun direction</span>Within 0.43° of the true elevation, on this chair</div>
+          <div><span class="eyebrow">Ground shadow</span>5–7% → 97% of sunlit brightness, on a concrete scene</div>
+          <div><span class="eyebrow">Fine detail</span>87–101% of the surrounding concrete, same scene</div>
         </div>
         <a class="btn btn--gold featured-research__cta" href="research/shadow-free-splatting.html">Read the paper summary</a>
         </div>
@@ -98,11 +103,21 @@
 
     <div class="project-grid" style="margin-top: var(--space-5);">
 
+      <a class="card project-card" href="projects/projection-mapping.html">
+        <div class="art-frame" style="padding:0; background:none; border:0; box-shadow:none;">
+          <img src="assets/video/kinect/kinect-body-projection-poster.jpg" alt="A person lit by a rainbow projected only onto their body and the object they hold" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: var(--radius); border: 1px solid var(--border); aspect-ratio:16/10;">
+        </div>
+        <p class="project-card__index">01 / Interactive</p>
+        <h3>Projection Mapping</h3>
+        <p>A 2010 Kinect teaches a home projector the 3D shape of a room, so it can paint walls, objects and people in real time.</p>
+        <div class="project-card__tags"><span class="tag">Kinect</span><span class="tag">Real time</span><span class="tag">OpenCV</span></div>
+      </a>
+
       <a class="card project-card" href="projects/shoorveer.html">
         <div class="art-frame" style="padding:0; background:none; border:0;">
           <img src="assets/img/shoorveer-thumb.jpg" alt="Frame from my Unreal Engine camera work on Disney+ Hotstar's Shoorveer — a fighter jet banking against a teal sky" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: var(--radius); border: 1px solid var(--border); aspect-ratio:16/10;">
         </div>
-        <p class="project-card__index">01 / Broadcast</p>
+        <p class="project-card__index">02 / Broadcast</p>
         <h3>Disney+ Hotstar — Shoorveer</h3>
         <p>Unreal Engine cinematic &amp; virtual production work for India's first Unreal-produced TV show.</p>
         <div class="project-card__tags"><span class="tag">Unreal Engine 5</span><span class="tag">LED Volume</span><span class="tag">Cinematography</span></div>
@@ -112,20 +127,20 @@
         <div class="art-frame" style="padding:0; background:none; border:0;">
           <img src="assets/video/unreal-environments/unreal-environments-01-poster.jpg" alt="Red car on a city street, a frame from the Baby Driver car animation in Unreal Engine 5" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: var(--radius); border: 1px solid var(--border); aspect-ratio:16/10;">
         </div>
-        <p class="project-card__index">02 / Personal</p>
+        <p class="project-card__index">03 / Personal</p>
         <h3>Unreal Environments</h3>
         <p>A run of lighting-first cinematic studies — from a Baby Driver recreation to a Mughal-architecture dreamscape.</p>
         <div class="project-card__tags"><span class="tag">Lumen</span><span class="tag">Lighting</span><span class="tag">Sequencer</span></div>
       </a>
 
-      <a class="card project-card" href="projects/3d-modeling.html">
-        <div class="art-frame" style="padding:0; background:none; border:0;">
-          <img src="assets/img/3d-modeling/3d-modeling-01.jpg" alt="F-22 Raptor rendered in Unreal Engine 5, climbing through clouds" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: var(--radius); border: 1px solid var(--border); aspect-ratio:16/10;">
+      <a class="card project-card" href="projects/captured-spaces.html">
+        <div class="art-frame" style="padding:0; background:none; border:0; box-shadow:none;">
+          <img src="assets/splats/room-poster.jpg" alt="Gaussian splat of an office interior" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: var(--radius); border: 1px solid var(--border); aspect-ratio:16/10;">
         </div>
-        <p class="project-card__index">03 / Hard-surface</p>
-        <h3>3D Modeling an Aircraft</h3>
-        <p>An F-22 Raptor built in Maya from blueprints, textured in Substance, rendered over real terrain in UE5.</p>
-        <div class="project-card__tags"><span class="tag">Maya</span><span class="tag">Substance Painter</span><span class="tag">Cesium</span></div>
+        <p class="project-card__index">04 / Captures</p>
+        <h3>Captured Spaces</h3>
+        <p>Walk around a real office in your browser. Filmed on a phone, rebuilt in 3D.</p>
+        <div class="project-card__tags"><span class="tag">Gaussian Splatting</span><span class="tag">hloc</span><span class="tag">PlayCanvas</span></div>
       </a>
 
     </div>
@@ -146,6 +161,16 @@
         </div>
         <a class="btn btn--ghost" style="margin-top: var(--space-5);" href="about.html">More about me</a>
       </div>
+    </div>
+  </section>
+
+
+  <section class="wrap closing">
+    <h2>Got a space, a scene or a stage that needs this?</h2>
+    <p>Tell me what you're making. I'll tell you how I'd light it.</p>
+    <div class="closing__actions">
+      <a class="btn btn--gold" href="mailto:bsingh21@student.scad.edu">Email me</a>
+      <a class="btn btn--ghost" href="assets/resume/bhanu-singh-resume.pdf" target="_blank" rel="noopener">See my résumé</a>
     </div>
   </section>
 

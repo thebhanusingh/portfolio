@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Wall That Becomes a Window — Bhanu Singh</title>
+<meta name="description" content="A Kinect scans rooms into coloured 3D models, then tracks your head so a projected Gaussian splat of a backyard shifts like the view through a real window.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='17' r='6.5' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="--page-hue:130;">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <a class="site-nav__mark" href="../index.html">Bhanu Singh<span class="dot">.</span></a>
+  <button class="site-nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <nav class="site-nav__links" data-open="false">
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../projects.html" aria-current="page">Work</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap page-header">
+    <span class="eyebrow">11 / Capture</span>
+    <h1>A wall that becomes a window</h1>
+    <p>The same Kinect and projector, turned to a different trick. It scans rooms into coloured 3D models, and it tracks a viewer's head so a projected backyard shifts as they move, the way the view through a real window does.</p>
+    <div class="tool-list">
+      <span class="tag">Kinect</span><span class="tag">Gaussian Splatting</span><span class="tag">Head tracking</span><span class="tag">gsplat</span><span class="tag">Open3D</span><span class="tag">3D scanning</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <figure class="video-frame" style=" margin-top: 0;">
+      <video autoplay muted loop playsinline controls poster="../assets/video/kinect/window-parallax-poster.jpg" aria-label="Backyard scene shifting in perspective as the viewer moves">
+        <source src="../assets/video/kinect/window-parallax.mp4" type="video/mp4">
+        Your browser doesn't support embedded video — <a href="../assets/video/kinect/window-parallax.mp4">download the clip</a> instead.
+      </video>
+      <figcaption>What the projector shows as a viewer's head moves 0.7 m to each side. Rendered by the project's own code with a scripted head path.</figcaption>
+    </figure>
+
+    <h2 style="margin-top: var(--space-7);">The window</h2>
+    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">A Gaussian splat of a backyard, trained from phone video, is projected on the wall. The Kinect tracks the viewer's head, and the scene is redrawn from that exact position.</p>
+    <ol class="process-list">
+      <li><span class="eyebrow">Glass</span><p>The projected image is treated as a pane of glass 2.04 × 1.12 m, placed exactly where the projector calibration says it is.</p></li>
+      <li><span class="eyebrow">Perspective</span><p>Every frame computes an off-axis perspective from the tracked head, the same principle behind CAVE virtual reality rooms.</p></li>
+      <li><span class="eyebrow">Rendering</span><p>2.7 million splats drawn with gsplat on a laptop RTX 4070, about 55 ms per frame (roughly 18 fps) at 960 × 540.</p></li>
+    </ol>
+    <figure class="media-item" style="margin-top: var(--space-4);">
+      <img src="../assets/img/kinect/window-parallax-3up.jpg" alt="The same backyard scene from three head positions: left, centre and right" loading="lazy">
+      <figcaption>Real renders from the project's code: head 0.8 m left, centred, and 0.8 m right.</figcaption>
+    </figure>
+    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);"><strong style="color: var(--fg);">The bug worth telling:</strong> the first version pointed every view the wrong way. Rendering from a known camera and comparing it with the real video frame exposed why: the training tool had folded an axis swap into its saved transform, and my code was applying that swap a second time.</p>
+    <figure class="media-item" style="margin-top: var(--space-4);">
+      <img src="../assets/img/kinect/splat-vs-video.jpg" alt="Side by side: phone video frames of a backyard and the splat rendered from the same camera positions" loading="lazy">
+      <figcaption>Left: original video frames. Right: the splat rendered from the same camera positions.</figcaption>
+    </figure>
+
+    <h2 style="margin-top: var(--space-7);">Scanning rooms with a Kinect</h2>
+    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">Depth comes from the infrared sensor and colour from a separate camera, combined afterwards. A live viewer shows an orbitable point cloud at about 30 fps with one-key recording. Reconstruction then tracks frame to frame, closes loops to correct drift, and fuses everything into a mesh on the GPU, colouring each point from the sharpest, closest, most head-on frames that could actually see it.</p>
+    <figure class="media-item" style="margin-top: var(--space-4);">
+      <img src="../assets/img/kinect/scan-sofa-colour.jpg" alt="Top-down coloured 3D scan of a sofa, cushions and a coffee table with a laptop" loading="lazy">
+      <figcaption>A 26-second handheld scan, rendered later from real recorded data: 432,644 vertices, 96% of them coloured, with 7.3 cm of drift corrected.</figcaption>
+    </figure>
+    <div class="media-gallery" style="margin-top: var(--space-4);">
+      <figure class="media-item">
+        <img src="../assets/img/kinect/live-point-cloud-app.jpg" alt="Live viewer app showing a green point cloud of a room at 29.5 frames per second" loading="lazy">
+        <figcaption>Real screenshot. The live point cloud viewer.</figcaption>
+      </figure>
+      <figure class="media-item">
+        <img src="../assets/img/kinect/scan-shelf-reconstruction.jpg" alt="Grey 3D reconstruction of a shelf with a red line showing the scanner's path around it" loading="lazy">
+        <figcaption>Real screenshot. A reconstructed shelf, with the scanner's path in red.</figcaption>
+      </figure>
+    </div>
+
+    <h2 style="margin-top: var(--space-7);">Honest limits</h2>
+    <div class="decision-list">
+      <div><span class="eyebrow">One viewer</span><p>The window is only correct for the one person being tracked.</p></div>
+      <div><span class="eyebrow">Sensor</span><p>A 2010 Kinect gives 640 × 480 colour and depth good to about 1 cm at 2 m, so fine detail stays soft, and blurry patches remain near the ground in the splat.</p></div>
+      <div><span class="eyebrow">Not measured</span><p>End-to-end lag between head movement and the projected view wasn't measured.</p></div>
+    </div>
+    <p style="color: var(--muted); max-width: 68ch; margin-top: var(--space-3);">Python with Open3D, PyTorch and gsplat in WSL; splat training in Nerfstudio; real-time apps in C# on the Kinect SDK. I directed the build and tested it on the real hardware; Claude Code wrote the code. More capture work in <a class="text-link" href="captured-spaces.html">Captured Spaces</a>.</p>
+
+    <div class="prev-next" style="margin-top: var(--space-7);">
+      <a href="projection-mapping.html">&larr; Projection Mapping</a>
+      <a href="../projects.html">All work &rarr;</a>
+    </div>
+  </div>
+
+  <section class="wrap closing">
+    <h2>Making something like this?</h2>
+    <p>Tell me what it is and where it's stuck.</p>
+    <div class="closing__actions">
+      <a class="btn btn--gold" href="mailto:bsingh21@student.scad.edu">Email me</a>
+      <a class="btn btn--ghost" href="../assets/resume/bhanu-singh-resume.pdf" target="_blank" rel="noopener">See my résumé</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__row">
+    <div class="site-footer__links">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Work</a>
+      <a href="../about.html">About</a>
+      <a href="../research.html">Research</a>
+      <a href="../contact.html">Contact</a>
+      <a href="mailto:bsingh21@student.scad.edu">Email</a>
+    </div>
+    <small>&copy; <span data-year>2026</span> Bhanu Singh</small>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/analytics.js" defer></script>
+<script src="../js/starfield.js"></script>
+<script src="../js/ambient-color.js"></script>
+</body>
+</html>
